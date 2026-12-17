@@ -261,8 +261,9 @@ img {
   letter-spacing: -0.02em;
 }
 
+.hero-title .plain,
 .hero-title .dim {
-  color: var(--slot-label);
+  color: var(--faint);
 }
 
 .hero-sub {
@@ -287,7 +288,7 @@ img {
   overflow: hidden;
   vertical-align: bottom;
   padding: 0 0.08em;
-  color: var(--hl, var(--c-coral));
+  color: var(--fg);
 }
 
 .chip-word {
@@ -589,14 +590,14 @@ img {
   padding: 0 2px;
   font-size: var(--fs-label);
   font-weight: 500;
-  color: var(--hl);
+  color: var(--fg);
 }
 
-/* 포인트 색은 코랄 하나로 통일. 개인·팀은 글자로 구분한다. */
+/* 개인·팀은 글자로 구분한다. 커서 동그라미 색은 포인트 색. */
 .tag,
 .kind-개인,
 .kind-팀 {
-  --hl: var(--c-coral);
+  --hl: var(--accent);
 }
 
 /* ───────────────────────── 링크 밑줄 ───────────────────────── */
@@ -629,7 +630,7 @@ img {
 
 /* ───────────────────────── 커서 라벨 ─────────────────────────
    프로젝트 위에서 커서 오른쪽 아래에 색 동그라미가 따라온다.
-   색은 포인트 색 코랄(--cursor-bg), 글자는 검정. */
+   색은 포인트 색(--cursor-bg), 글자는 검정. */
 .cursor-label {
   position: fixed;
   left: 0;
@@ -642,7 +643,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--cursor-bg, var(--c-coral));
+  background: var(--cursor-bg, var(--accent));
   color: var(--fg);
   font-size: 13px;
   font-weight: 500;
@@ -661,5 +662,110 @@ img {
 @media (pointer: coarse) {
   .cursor-label {
     display: none;
+  }
+}
+
+/* ───────────────────────── 히어로 그라데이션 ─────────────────────────
+   히어로 뒤에 흐린 노랑이 번진다. 움직이지 않는다. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 56% at 76% 62%, color-mix(in srgb, var(--accent) 85%, transparent), transparent 70%),
+    radial-gradient(34% 40% at 20% 40%, color-mix(in srgb, var(--c-cool-white) 90%, transparent), transparent 70%);
+  filter: blur(24px);
+}
+
+/* ───────────────────────── 렌즈 ─────────────────────────
+   히어로 문장 위를 동그란 렌즈로 들여다보면 그 부분만 진하고 크게 보인다.
+   .lens-layer 는 같은 문장을 겹쳐 그린 층이고, 원 모양으로 잘라 보여준다. */
+.hero-lens {
+  --lens-r: 0px;
+  --lx: 50%;
+  --ly: 50%;
+  position: relative;
+}
+
+.lens-layer {
+  display: none;
+}
+
+.hero-lens.lens-ready .lens-layer {
+  /* 렌즈가 문장 상자 밖으로 잘리지 않도록 층을 사방으로 --lens-pad 만큼 넓힌다 */
+  --lens-pad: 120px;
+  display: block;
+  position: absolute;
+  inset: calc(var(--lens-pad) * -1);
+  padding: var(--lens-pad);
+  pointer-events: none;
+  background: var(--accent);
+  clip-path: circle(var(--lens-r) at calc(var(--lx) + var(--lens-pad)) calc(var(--ly) + var(--lens-pad)));
+  transform-origin: calc(var(--lx) + var(--lens-pad)) calc(var(--ly) + var(--lens-pad));
+  scale: 1.12;
+  transition: clip-path 0.3s var(--ease);
+}
+
+.hero-lens.lens-ready {
+  cursor: none;
+}
+
+.hero-lens.lens-on {
+  --lens-r: 96px;
+}
+
+.lens-layer .plain,
+.lens-layer .dim,
+.lens-layer .chip {
+  color: var(--fg);
+}
+
+/* ───────────────────────── 제목 등장 ─────────────────────────
+   제목이 줄 단위로 아래에서 올라온다. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line-mask .line {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.55s var(--ease);
+}
+
+.is-visible .line-mask .line,
+.reveal.is-visible.line-mask .line {
+  transform: none;
+}
+
+/* 페이지 맨 위 제목은 불러오자마자 올라온다 */
+.page-title .line,
+.detail-title h1 .line {
+  transform: none;
+  animation: line-up 0.55s var(--ease) both;
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-mask .line {
+    transform: none;
+    transition: none;
+    animation: none;
   }
 }

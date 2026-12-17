@@ -11,7 +11,9 @@ export default function WorksPage() {
   return (
     <section className="container page-top">
       <div className="page-head grid">
-        <h1 className="page-title">Works</h1>
+        <h1 className="page-title line-mask">
+          <span className="line">Works</span>
+        </h1>
         <p className="label section-count">
           {String(projects.length).padStart(2, "0")}
         </p>
@@ -33,7 +35,9 @@ export default function WorksPage() {
                   ratio="16 / 10"
                 />
                 <div className="card-body">
-                  <h2>{p.title}</h2>
+                  <h2 className="line-mask">
+                    <span className="line">{p.title}</span>
+                  </h2>
                   <p className="muted">{p.summary}</p>
                   <p className="card-meta">
                     <Tag>{p.kind}</Tag>

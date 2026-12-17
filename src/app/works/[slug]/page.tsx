@@ -51,7 +51,9 @@ export default async function WorkDetail({
       <header className="detail-head grid">
         <div className="detail-title">
           <Tag>{p.kind}</Tag>
-          <h1>{p.title}</h1>
+          <h1 className="line-mask">
+            <span className="line">{p.title}</span>
+          </h1>
           <p className="muted">{p.summary}</p>
         </div>
         <MetaTable className="detail-meta" rows={overviewRows(p)} />

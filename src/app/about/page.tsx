@@ -13,7 +13,9 @@ export default function AboutPage() {
   return (
     <div className="container page-top">
       <div className="page-head grid">
-        <h1 className="page-title">About</h1>
+        <h1 className="page-title line-mask">
+          <span className="line">About</span>
+        </h1>
       </div>
 
       {/* 자기소개 */}

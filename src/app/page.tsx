@@ -4,13 +4,11 @@ import { projects } from "@/data/projects";
 import ImageSlot from "@/components/ImageSlot";
 import MetaTable from "@/components/MetaTable";
 import Reveal from "@/components/Reveal";
-import RotatingChip from "@/components/RotatingChip";
+import HeroTitle from "@/components/HeroTitle";
 import Tag from "@/components/Tag";
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
-  // 문장 안의 색 단어들이 서로 다른 색으로 시작하도록 순번을 매긴다.
-  let chipOrder = 0;
 
   return (
     <>
@@ -18,18 +16,7 @@ export default function Home() {
       <section className="hero container grid">
         <p className="label col-label">{profile.role}</p>
         <div className="hero-main">
-          <h1 className="hero-title">
-            {profile.headline.map((part, i) =>
-              part.chip ? (
-                <RotatingChip key={i} words={part.chip} colorOffset={chipOrder++} />
-              ) : (
-                <span key={i} className={part.dim ? "dim" : "plain"}>
-                  {" "}
-                  {part.text}{" "}
-                </span>
-              )
-            )}
-          </h1>
+          <HeroTitle parts={profile.headline} />
           <p className={`hero-sub ${profile.subline ? "" : "placeholder"}`}>
             {profile.subline || "[부연 1~2줄]"}
           </p>
@@ -39,7 +26,11 @@ export default function Home() {
       {/* 대표 프로젝트 */}
       <section className="container section">
         <div className="section-head grid">
-          <p className="label col-label">Selected Works</p>
+          <Reveal className="col-label">
+            <p className="label line-mask">
+              <span className="line">Selected Works</span>
+            </p>
+          </Reveal>
           <p className="label section-count">
             {String(featured.length).padStart(2, "0")}
           </p>
@@ -59,7 +50,9 @@ export default function Home() {
                   </span>
                   <div className="row-title">
                     <Tag>{p.kind}</Tag>
-                    <h2>{p.title}</h2>
+                    <h2 className="line-mask">
+                      <span className="line">{p.title}</span>
+                    </h2>
                     <p className="muted">{p.summary}</p>
                   </div>
                   <MetaTable
