@@ -288,7 +288,7 @@ img {
   overflow: hidden;
   vertical-align: bottom;
   padding: 0 0.08em;
-  color: var(--fg);
+  color: var(--accent);
 }
 
 .chip-word {
@@ -590,10 +590,10 @@ img {
   padding: 0 2px;
   font-size: var(--fs-label);
   font-weight: 500;
-  color: var(--fg);
+  color: var(--hl);
 }
 
-/* 개인·팀은 글자로 구분한다. 커서 동그라미 색은 포인트 색. */
+/* 개인·팀 글자와 커서 동그라미는 포인트 색. */
 .tag,
 .kind-개인,
 .kind-팀 {
@@ -663,25 +663,6 @@ img {
   .cursor-label {
     display: none;
   }
-}
-
-/* ───────────────────────── 히어로 그라데이션 ─────────────────────────
-   히어로 뒤에 흐린 노랑이 번진다. 움직이지 않는다. */
-.hero {
-  position: relative;
-  isolation: isolate;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(46% 56% at 76% 62%, color-mix(in srgb, var(--accent) 85%, transparent), transparent 70%),
-    radial-gradient(34% 40% at 20% 40%, color-mix(in srgb, var(--c-cool-white) 90%, transparent), transparent 70%);
-  filter: blur(24px);
 }
 
 /* ───────────────────────── 렌즈 ─────────────────────────

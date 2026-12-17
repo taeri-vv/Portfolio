@@ -17,14 +17,14 @@
 /* ───────────────────────── 기준값 ───────────────────────── */
 :root {
   /* 흑백 기반 */
-  /* 쿨한 밝은 회색 바탕 + 검정 글자 */
-  --bg: #eef0f3;
+  /* 흑백 기반 */
+  --bg: #ffffff;
   --fg: #0e0e0e;
-  --muted: #7c818a;
-  --faint: #b9bec7; /* 히어로 문장처럼 렌즈로 들여다볼 연한 글자 */
-  --line: #d9dde3;
-  --slot: #e2e5ea;
-  --slot-label: #a3a9b3;
+  --muted: #8a8a8a;
+  --faint: #c2c2c2; /* 히어로 문장처럼 렌즈로 들여다볼 연한 글자 */
+  --line: #e6e6e6;
+  --slot: #f1f1f1;
+  --slot-label: #b4b4b4;
 
   /* 포인트 색: 사용자 지정 팔레트 (docs/design-notes.md 참고)
      01 타이포그래피 */
@@ -46,8 +46,8 @@
   --c-peach-pink: #ffb4c7;
   --c-cool-white: #f7f8fa;
 
-  /* 지금 쓰는 포인트 색: 노랑. 글자 색으로는 쓰지 않고 면(렌즈, 커서, 그라데이션)에만 쓴다. */
-  --accent: var(--c-lemon);
+  /* 지금 쓰는 포인트 색: 코랄 하나 */
+  --accent: var(--c-coral);
 
   /* 모션: 빠르고 가볍게 */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
