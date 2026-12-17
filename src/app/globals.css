@@ -1,40 +1,24 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* 화면 스타일. 색·폰트·크기 같은 값은 tokens.css 의 변수를 쓰고, 새 값이 필요하면 tokens.css 에 변수로 추가한다. */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ───────────────────────── 기본 ───────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  word-break: keep-all;
 }
 
 a {
@@ -42,8 +26,640 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ───────────────────────── 공통 도구 ───────────────────────── */
+.container {
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+/* 12칸 그리드. 모바일에서는 4칸. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.label {
+  font-size: var(--fs-label);
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* 그리드 왼쪽 3칸을 차지하는 라벨 */
+.col-label {
+  grid-column: 1 / span 3;
+}
+
+@media (max-width: 768px) {
+  .col-label {
+    grid-column: 1 / -1;
+    margin-bottom: 12px;
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* 아직 채우지 않은 내용 */
+.placeholder {
+  color: var(--slot-label);
+}
+
+.text-link {
+  font-size: var(--fs-body);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+
+.text-link:hover {
+  border-color: var(--fg);
+}
+
+/* ───────────────────────── 헤더 · 푸터 ───────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+  font-size: var(--fs-label);
+}
+
+.header-nav a {
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.header-nav a:hover {
+  color: var(--fg);
+}
+
+.site-footer {
+  margin-top: 160px;
+  padding: 40px 0 32px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-main {
+  grid-column: 4 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-email {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  font-size: var(--fs-label);
+}
+
+.footer-copy {
+  grid-column: 10 / -1;
+  text-align: right;
+  align-self: end;
+}
+
+@media (max-width: 768px) {
+  .footer-main,
+  .footer-copy {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .footer-copy {
+    margin-top: 40px;
+  }
+}
+
+/* ───────────────────────── 이미지 자리 · 정보 표 ───────────────────────── */
+.image-slot {
+  position: relative;
+  width: 100%;
+  background: var(--slot);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-slot-label {
+  font-size: var(--fs-label);
+  color: var(--slot-label);
+}
+
+/* 회색 이름 + 진한 값 */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-label);
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+}
+
+.meta dt {
+  color: var(--muted);
+}
+
+/* ───────────────────────── 스크롤 등장 ───────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ───────────────────────── 랜딩 ───────────────────────── */
+.hero {
+  min-height: calc(86vh - var(--header-h));
+  align-content: end;
+  row-gap: 28px;
+  padding-bottom: 72px;
+}
+
+.hero .col-label {
+  grid-column: 1 / -1;
+}
+
+.hero-main {
+  grid-column: 1 / span 10;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .dim {
+  color: var(--slot-label);
+}
+
+.hero-sub {
+  max-width: 40ch;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 72vh;
+    padding-bottom: 48px;
+  }
+  .hero-main {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 문장 안에서 강조하는 단어. 글자 색만 바꾼다.
+   --hl 에 색을 넣으면 그 색으로 보인다. */
+.chip {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.08em;
+  color: var(--hl, var(--c-coral));
+}
+
+.chip-word {
+  display: inline-block;
+  white-space: nowrap;
+  animation: chip-in var(--dur) var(--ease);
+}
+
+@keyframes chip-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.section-head {
+  padding-bottom: 16px;
+}
+
+.section-count {
+  grid-column: 12 / -1;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .section-count {
+    display: none;
+  }
+}
+
+.project-rows {
+  border-top: 1px solid var(--line);
+}
+
+.project-rows li {
+  border-bottom: 1px solid var(--line);
+}
+
+.project-row {
+  padding: 24px 0;
+  align-items: start;
+}
+
+.row-index {
+  grid-column: 1 / span 1;
+}
+
+.row-title {
+  grid-column: 2 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row-title h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+}
+
+.row-meta {
+  grid-column: 6 / span 3;
+}
+
+.row-thumb {
+  grid-column: 9 / -1;
+}
+
+.row-thumb .image-slot {
+  transition: transform 0.4s ease;
+}
+
+.project-row:hover .row-thumb .image-slot {
+  transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .row-index {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+  }
+  .row-title,
+  .row-meta,
+  .row-thumb {
+    grid-column: 1 / -1;
+  }
+  .row-meta {
+    margin: 16px 0;
+  }
+}
+
+.section-foot {
+  padding-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ───────────────────────── 공통 페이지 머리 ───────────────────────── */
+.page-top {
+  padding-top: 72px;
+}
+
+.page-head {
+  align-items: end;
+  padding-bottom: 32px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-title {
+  grid-column: 1 / span 8;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+}
+
+/* ───────────────────────── 목록 ───────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px var(--gap);
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card .image-slot {
+  transition: transform 0.4s ease;
+}
+
+.card:hover .image-slot {
+  transform: scale(0.98);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-body h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+  font-size: var(--fs-label);
+}
+
+/* ───────────────────────── 상세 ───────────────────────── */
+.back-link {
+  display: inline-block;
+  margin-bottom: 40px;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--fg);
+}
+
+.detail-head {
+  padding-bottom: 48px;
+  align-items: end;
+}
+
+.detail-title {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-title h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+}
+
+.detail-meta {
+  grid-column: 9 / -1;
+}
+
+@media (max-width: 768px) {
+  .detail-title,
+  .detail-meta {
+    grid-column: 1 / -1;
+  }
+  .detail-meta {
+    margin-top: 32px;
+  }
+}
+
+.slides {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.next-project {
+  margin-top: 120px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.next-title {
+  grid-column: 4 / -1;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  transition: opacity 0.2s;
+}
+
+.next-project:hover .next-title {
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .next-title {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ───────────────────────── 소개 ───────────────────────── */
+.about-block {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-intro {
+  grid-column: 4 / span 6;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.ways {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.ways li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ways h2 {
+  font-size: 17px;
+}
+
+.about-lists {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.about-lists h3 {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .about-intro,
+  .ways,
+  .about-lists {
+    grid-column: 1 / -1;
+  }
+  .ways,
+  .about-lists {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ───────────────────────── 구분 라벨 (개인 / 팀) ─────────────────────────
+   상자 없이 글자 색만으로 구분한다. */
+.tag {
+  width: fit-content;
+  padding: 0 2px;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--hl);
+}
+
+/* 포인트 색은 코랄 하나로 통일. 개인·팀은 글자로 구분한다. */
+.tag,
+.kind-개인,
+.kind-팀 {
+  --hl: var(--c-coral);
+}
+
+/* ───────────────────────── 링크 밑줄 ───────────────────────── */
+.header-nav a,
+.footer-links a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--dur) var(--ease), color 0.2s;
+}
+
+.header-nav a:hover,
+.footer-links a:hover {
+  background-size: 100% 1px;
+}
+
+/* ───────────────────────── 목록 줄 hover ───────────────────────── */
+.row-title h2,
+.card-body h2 {
+  transition: transform var(--dur) var(--ease);
+}
+
+.project-row:hover .row-title h2,
+.card:hover .card-body h2 {
+  transform: translateX(6px);
+}
+
+.row-thumb .image-slot,
+.card .image-slot {
+  transition: transform var(--dur) var(--ease) !important;
+}
+
+/* ───────────────────────── 커서 라벨 ─────────────────────────
+   프로젝트 위에서 커서 오른쪽 아래에 색 동그라미가 따라온다.
+   색은 포인트 색 코랄(--cursor-bg), 글자는 검정. */
+.cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cursor-bg, var(--c-coral));
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0;
+  transition: opacity 0.2s var(--ease), scale 0.25s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.cursor-label.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (pointer: coarse) {
+  .cursor-label {
+    display: none;
   }
 }

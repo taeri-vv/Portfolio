@@ -1,0 +1,72 @@
+/* ───────────────────────── 디자인 토큰 ─────────────────────────
+   색, 폰트, 크기, 여백, 움직임 값은 이 파일에서만 정한다.
+   globals.css 는 이 변수를 가져다 쓰기만 한다. (layout.tsx 에서 이 파일을 먼저 불러온다)
+   Tailwind 는 쓰지 않는다. */
+
+/* ───────────────────────── 폰트 ─────────────────────────
+   영문: Clash Grotesk (Fontshare). 파일을 public/fonts/ 에 넣으면 적용된다.
+   파일이 없으면 Pretendard 로 대신 보인다.
+   한글: Pretendard (npm 패키지, layout.tsx 에서 불러옴) */
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("/fonts/ClashGrotesk-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+/* ───────────────────────── 기준값 ───────────────────────── */
+:root {
+  /* 흑백 기반 */
+  --bg: #ffffff;
+  --fg: #0e0e0e;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --slot: #f1f1f1;
+  --slot-label: #b4b4b4;
+
+  /* 포인트 색: 사용자 지정 팔레트 (docs/design-notes.md 참고)
+     01 타이포그래피 */
+  --c-cyan: #00dbff;
+  --c-aqua: #00f7e2;
+  --c-spring-green: #7ff295;
+  --c-lime: #cce743;
+  --c-lemon: #fce98e;
+  --c-orange: #ef8e2c;
+  --c-candy-pink: #ffbedd;
+  --c-white: #fdfdfd;
+  /* 02 민트 오브제 */
+  --c-cyan-2: #00d2f3;
+  --c-emerald: #00e196;
+  --c-mint: #a8e5c4;
+  --c-lime-2: #b2e800;
+  --c-orange-2: #ff952f;
+  --c-coral: #ff7779;
+  --c-peach-pink: #ffb4c7;
+  --c-cool-white: #f7f8fa;
+
+  /* 모션: 빠르고 가볍게 */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 0.35s;
+
+  --font-display: "Clash Grotesk", "Pretendard Variable", Pretendard,
+    system-ui, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+
+  --pad: 40px; /* 화면 좌우 여백 */
+  --gap: 20px; /* 그리드 칸 사이 */
+  --radius: 12px;
+  --header-h: 56px;
+
+  --fs-label: 13px;
+  --fs-body: 15px;
+  --fs-h2: 22px;
+  --fs-h1: clamp(32px, 4.4vw, 64px);
+  --fs-hero: clamp(36px, 5.4vw, 84px);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --pad: 20px;
+    --gap: 12px;
+  }
+}
